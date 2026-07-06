@@ -20,9 +20,10 @@ type DeviceOrientationWithCompass = DeviceOrientationEvent & {
 };
 
 const getOrientationPermission = () => {
-  const orientationEvent = DeviceOrientationEvent as typeof DeviceOrientationEvent & {
-    requestPermission?: () => Promise<PermissionState | "granted" | "denied">;
-  };
+  const orientationEvent =
+    DeviceOrientationEvent as typeof DeviceOrientationEvent & {
+      requestPermission?: () => Promise<PermissionState | "granted" | "denied">;
+    };
 
   return orientationEvent.requestPermission?.();
 };
@@ -54,19 +55,25 @@ export class PrisonCompass extends LitElement {
   private orientationState: PermissionState = "idle";
 
   @state()
-  private statusMessage = "Enable location and compass access to find the nearest prison.";
+  private statusMessage = "";
 
   private watchId: number | null = null;
 
   connectedCallback() {
     super.connectedCallback();
-    window.addEventListener("deviceorientationabsolute", this.handleOrientation);
+    window.addEventListener(
+      "deviceorientationabsolute",
+      this.handleOrientation,
+    );
     window.addEventListener("deviceorientation", this.handleOrientation);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
-    window.removeEventListener("deviceorientationabsolute", this.handleOrientation);
+    window.removeEventListener(
+      "deviceorientationabsolute",
+      this.handleOrientation,
+    );
     window.removeEventListener("deviceorientation", this.handleOrientation);
 
     if (this.watchId !== null) {
@@ -153,7 +160,9 @@ export class PrisonCompass extends LitElement {
   };
 
   private get nearest() {
-    return this.location === null ? null : findNearestPrison(this.location, prisons);
+    return this.location === null
+      ? null
+      : findNearestPrison(this.location, prisons);
   }
 
   private get compassRotation() {
@@ -188,11 +197,15 @@ export class PrisonCompass extends LitElement {
 
     return html`
       <main class=${`shell ${hasHeading ? "" : "info-shell"}`}>
-        ${hasHeading
-          ? html`<section class="direction" aria-label="Direction">
-              <direction-indicator .rotation=${this.compassRotation}></direction-indicator>
-            </section>`
-          : null}
+        ${
+          hasHeading
+            ? html`<section class="direction" aria-label="Direction">
+                <direction-indicator
+                  .rotation=${this.compassRotation}
+                ></direction-indicator>
+              </section>`
+            : null
+        }
 
         <prison-readout
           .prisonName=${nearest.prison.name}
@@ -214,16 +227,21 @@ export class PrisonCompass extends LitElement {
       color: #f6f1e8;
       background: #000;
       font-family:
-        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
         sans-serif;
     }
 
     .shell {
       box-sizing: border-box;
-      display: grid;
-      grid-template-rows: auto auto;
+      display: flex;
+      flex-direction: column;
       justify-content: center;
-      align-content: center;
+      align-items: center;
       gap: clamp(1rem, 4vh, 2.5rem);
       min-height: 100vh;
       min-height: 100svh;
@@ -232,28 +250,36 @@ export class PrisonCompass extends LitElement {
     }
 
     .prompt-shell {
-      grid-template-rows: auto;
+      justify-content: center;
     }
 
     .direction {
-      display: grid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       min-height: 0;
-      place-items: center;
     }
 
     @media (min-width: 860px) {
       .shell {
-        grid-template-columns: minmax(16rem, 0.6fr) minmax(24rem, 0.85fr);
-        grid-template-rows: 1fr;
+        flex-direction: row;
         align-items: center;
       }
 
+      .direction {
+        flex: 0.6 1 16rem;
+      }
+
+      prison-readout {
+        flex: 0.85 1 24rem;
+      }
+
       .prompt-shell {
-        grid-template-columns: minmax(0, 38rem);
+        flex-direction: column;
       }
 
       .info-shell {
-        grid-template-columns: minmax(0, 46rem);
+        flex-direction: column;
       }
     }
   `;
