@@ -33,12 +33,21 @@ describe("geo utilities", () => {
   it("calculates cardinal bearings", () => {
     const origin = { latitude: 60, longitude: 24 };
 
-    expect(bearingDegrees(origin, { latitude: 61, longitude: 24 })).toBeCloseTo(0, 0);
-    expect(bearingDegrees(origin, { latitude: 60, longitude: 25 })).toBeCloseTo(90, 0);
+    expect(bearingDegrees(origin, { latitude: 61, longitude: 24 })).toBeCloseTo(
+      0,
+      0,
+    );
+    expect(bearingDegrees(origin, { latitude: 60, longitude: 25 })).toBeCloseTo(
+      90,
+      0,
+    );
   });
 
   it("finds Suomenlinna as nearest from Suomenlinna", () => {
-    const result = findNearestPrison({ latitude: 60.145, longitude: 24.988 }, prisons);
+    const result = findNearestPrison(
+      { latitude: 60.145, longitude: 24.988 },
+      prisons,
+    );
 
     expect(result.prison.id).toBe("suomenlinna");
     expect(result.distance).toBeLessThan(1);

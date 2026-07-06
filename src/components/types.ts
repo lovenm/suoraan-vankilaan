@@ -1,1 +1,6 @@
-export type PermissionState = "idle" | "pending" | "active" | "blocked" | "unsupported";
+export type PermissionState =
+  | "idle"
+  | "pending"
+  | "active"
+  | "blocked"
+  | "unsupported";

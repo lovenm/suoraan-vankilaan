@@ -11,7 +11,8 @@ const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
 const toDegrees = (radians: number) => (radians * 180) / Math.PI;
 
-export const normalizeDegrees = (degrees: number) => ((degrees % 360) + 360) % 360;
+export const normalizeDegrees = (degrees: number) =>
+  ((degrees % 360) + 360) % 360;
 
 export const nearestEquivalentDegrees = (previous: number, next: number) => {
   const delta = ((next - previous + 540) % 360) - 180;
@@ -31,7 +32,11 @@ export const distanceKm = (from: Coordinates, to: Coordinates) => {
       Math.cos(toLatitude) *
       Math.sin(longitudeDelta / 2) ** 2;
 
-  return earthRadiusKm * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
+  return (
+    earthRadiusKm *
+    2 *
+    Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine))
+  );
 };
 
 export const bearingDegrees = (from: Coordinates, to: Coordinates) => {
@@ -59,11 +64,16 @@ export const formatDistance = (kilometers: number) => {
   return `${Math.round(kilometers)} km`;
 };
 
-export const findNearestPrison = (location: Coordinates, prisons: readonly Prison[]) =>
+export const findNearestPrison = (
+  location: Coordinates,
+  prisons: readonly Prison[],
+) =>
   prisons
     .map((prison) => ({
       prison,
       distance: distanceKm(location, prison.coordinates),
       bearing: bearingDegrees(location, prison.coordinates),
     }))
-    .reduce((nearest, current) => (current.distance < nearest.distance ? current : nearest));
+    .reduce((nearest, current) =>
+      current.distance < nearest.distance ? current : nearest,
+    );
