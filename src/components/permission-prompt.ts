@@ -11,6 +11,9 @@ export class PermissionPrompt extends LitElement {
   @property({ type: String })
   orientationState: PermissionState = "idle";
 
+  @property({ type: String })
+  statusMessage = "";
+
   private readonly dispatchEnableSensors = () => {
     this.dispatchEvent(
       new CustomEvent("enable-sensors", {
@@ -30,6 +33,11 @@ export class PermissionPrompt extends LitElement {
     return html`
       <section class="prompt" aria-live="polite">
         <h1 class="display-heading">Vankilaan, suoraan vankilaan</h1>
+        ${
+          this.statusMessage === ""
+            ? null
+            : html`<p class="status supporting-copy">${this.statusMessage}</p>`
+        }
         <button
           type="button"
           ?disabled=${this.isPending}
@@ -55,6 +63,11 @@ export class PermissionPrompt extends LitElement {
         gap: 24px;
         align-items: center;
         text-align: center;
+      }
+
+      .status {
+        color: rgb(246 241 232 / 0.9);
+        font-weight: 700;
       }
 
       button {
