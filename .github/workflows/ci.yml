@@ -41,7 +41,7 @@ jobs:
       - name: Check linting and formatting
         run: npm run check
       - name: Bundle static site
-        run: bun run build
+        run: npm run build
 
       # Deploy to Pages
       - name: Upload Pages artifact
