@@ -5,6 +5,8 @@
 
 # Checks
 
-- Run `npm run lint` before finishing changes.
-- Run `npm run format:check` before finishing changes.
-- Use `npm run format` when files need formatting.
+Before finishing change run the following commands
+
+- `npm run lint` to apply linting.
+- `npm run format` to apply formatting.
+- `npm run test` to run tests.
