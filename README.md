@@ -45,22 +45,16 @@ Run TypeScript checks:
 npm run typecheck
 ```
 
-Run linting:
+Check formatting, linting and import order:
 
 ```sh
-npm run lint
+npm run check
 ```
 
-Check formatting:
+Apply formatting, lint fixes and organize imports:
 
 ```sh
-npm run format:check
-```
-
-Format files:
-
-```sh
-npm run format
+npm run check:fix
 ```
 
 ## Browser Behavior

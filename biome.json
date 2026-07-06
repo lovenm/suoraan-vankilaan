@@ -24,5 +24,13 @@
       "quoteStyle": "double",
       "semicolons": "always"
     }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
   }
 }

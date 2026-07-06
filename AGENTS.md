@@ -7,6 +7,5 @@
 
 Before finishing change run the following commands
 
-- `npm run lint` to apply linting.
-- `npm run format` to apply formatting.
+- `npm run check:fix` to apply linting and formatting and organize imports.
 - `npm run test` to run tests.
