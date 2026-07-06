@@ -1,6 +1,6 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { typographyStyles } from "./shared-styles";
+import { sharedStyles } from "./shared-styles";
 
 @customElement("prison-readout")
 export class PrisonReadout extends LitElement {
@@ -24,8 +24,7 @@ export class PrisonReadout extends LitElement {
 
   render() {
     return html`
-      <p class="eyebrow">Nearest prison</p>
-      <h1 class="display-heading">
+      <h2 class="prison-heading">
         <a
           class="text-link"
           href=${this.sourceUrl}
@@ -33,7 +32,7 @@ export class PrisonReadout extends LitElement {
           rel="noreferrer"
           >${this.prisonName}</a
         >
-      </h1>
+      </h2>
       <p class="distance">${this.distanceLabel}</p>
       <p class="address">${this.address}</p>
       <a
@@ -56,7 +55,7 @@ export class PrisonReadout extends LitElement {
   }
 
   static styles = [
-    typographyStyles,
+    sharedStyles,
     css`
       :host {
         display: flex;
@@ -64,6 +63,13 @@ export class PrisonReadout extends LitElement {
         gap: 16px;
         align-items: center;
         text-align: center;
+      }
+
+      .prison-heading {
+        font-size: clamp(1.5rem, 5vw, 2.6rem);
+        font-weight: 850;
+        line-height: 0.98;
+        text-wrap: balance;
       }
 
       .distance {

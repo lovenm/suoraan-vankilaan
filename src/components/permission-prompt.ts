@@ -1,6 +1,6 @@
 import { css, html, LitElement } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { typographyStyles } from "./shared-styles";
+import { sharedStyles } from "./shared-styles";
 import type { PermissionState } from "./types";
 
 @customElement("permission-prompt")
@@ -31,8 +31,7 @@ export class PermissionPrompt extends LitElement {
 
   render() {
     return html`
-      <section class="prompt" aria-live="polite">
-        <h1 class="display-heading">Vankilaan, suoraan vankilaan</h1>
+      <section class="column" aria-live="polite">
         ${
           this.statusMessage === ""
             ? null
@@ -50,19 +49,11 @@ export class PermissionPrompt extends LitElement {
   }
 
   static styles = [
-    typographyStyles,
+    sharedStyles,
     css`
       :host {
         display: block;
         width: min(100%, 48rem);
-      }
-
-      .prompt {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        align-items: center;
-        text-align: center;
       }
 
       .status {

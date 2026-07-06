@@ -9,7 +9,6 @@ body {
 }
 
 body {
-  overflow: hidden;
   background: #080a0a;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;

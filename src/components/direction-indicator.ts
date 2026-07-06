@@ -46,10 +46,10 @@ export class DirectionIndicator extends LitElement {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: clamp(2rem, 9vw, 4rem);
-      height: 82%;
-      transform: translate(-50%, -88%) rotate(var(--rotation));
-      transform-origin: 50% 88%;
+      width: 40px;
+      height: 50%;
+      transform: translate(-50%, -100%) rotate(var(--rotation));
+      transform-origin: 50% 100%;
       transition: transform 240ms ease-out;
     }
 

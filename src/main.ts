@@ -1,2 +1,2 @@
 import "./styles.css";
-import "./components/prison-compass";
+import "./components/app";

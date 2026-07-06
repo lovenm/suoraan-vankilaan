@@ -1,4 +1,4 @@
-import { css, html, LitElement } from "lit";
+import { html, LitElement } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import {
   type Coordinates,
@@ -7,6 +7,7 @@ import {
   normalizeDegrees,
 } from "../geo";
 import { prisons } from "../prisons";
+import "./app-layout";
 import "./direction-indicator";
 import "./permission-prompt";
 import "./prison-readout";
@@ -40,8 +41,8 @@ const headingFromEvent = (event: DeviceOrientationWithCompass) => {
   return null;
 };
 
-@customElement("prison-compass")
-export class PrisonCompass extends LitElement {
+@customElement("vankilaan-app")
+export class App extends LitElement {
   @state()
   private location: Coordinates | null = null;
 
@@ -184,19 +185,19 @@ export class PrisonCompass extends LitElement {
 
     if (!hasLocation) {
       return html`
-        <main class="shell prompt-shell">
+        <app-layout>
           <permission-prompt
             .locationState=${this.locationState}
             .orientationState=${this.orientationState}
             .statusMessage=${this.statusMessage}
             @enable-sensors=${this.enableSensors}
           ></permission-prompt>
-        </main>
+        </app-layout>
       `;
     }
 
     return html`
-      <main class=${`shell ${hasHeading ? "" : "info-shell"}`}>
+      <app-layout>
         ${
           hasHeading
             ? html`<section class="direction" aria-label="Direction">
@@ -215,72 +216,7 @@ export class PrisonCompass extends LitElement {
           .mapsUrl=${googleMapsUrl(nearest.prison.coordinates)}
           .hasHeading=${hasHeading}
         ></prison-readout>
-      </main>
+      </app-layout>
     `;
   }
-
-  static styles = css`
-    :host {
-      display: block;
-      min-height: 100vh;
-      min-height: 100svh;
-      color: #f6f1e8;
-      background: #000;
-      font-family:
-        Inter,
-        ui-sans-serif,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-    }
-
-    .shell {
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: clamp(1rem, 4vh, 2.5rem);
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: clamp(1rem, 4vw, 3rem);
-      overflow: hidden;
-    }
-
-    .prompt-shell {
-      justify-content: center;
-    }
-
-    .direction {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
-    }
-
-    @media (min-width: 860px) {
-      .shell {
-        flex-direction: row;
-        align-items: center;
-      }
-
-      .direction {
-        flex: 0.6 1 16rem;
-      }
-
-      prison-readout {
-        flex: 0.85 1 24rem;
-      }
-
-      .prompt-shell {
-        flex-direction: column;
-      }
-
-      .info-shell {
-        flex-direction: column;
-      }
-    }
-  `;
 }

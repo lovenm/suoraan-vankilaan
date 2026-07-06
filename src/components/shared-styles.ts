@@ -1,6 +1,6 @@
 import { css } from "lit";
 
-export const typographyStyles = css`
+export const sharedStyles = css`
   p,
   h1,
   h2,
@@ -11,16 +11,10 @@ export const typographyStyles = css`
     margin: 0;
   }
 
-  .eyebrow {
-    color: #f7c35f;
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0;
-    text-transform: uppercase;
-  }
-
   .display-heading {
-    line-height: 0.95;
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    font-weight: 700;
+    line-height: 1;
     text-wrap: balance;
   }
 
@@ -41,5 +35,13 @@ export const typographyStyles = css`
     border-radius: 0.25rem;
     outline: 3px solid #f6f1e8;
     outline-offset: 4px;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+    text-align: center;
   }
 `;
