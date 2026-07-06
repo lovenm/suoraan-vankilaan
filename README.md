@@ -45,6 +45,24 @@ Run TypeScript checks:
 npm run typecheck
 ```
 
+Run linting:
+
+```sh
+npm run lint
+```
+
+Check formatting:
+
+```sh
+npm run format:check
+```
+
+Format files:
+
+```sh
+npm run format
+```
+
 ## Browser Behavior
 
 The app asks for location access so it can calculate the nearest prison. If the
